@@ -1,388 +1,425 @@
-/* Valortek catalog.
-   To add a product or service: copy one entry in VALORTEK_PRODUCTS, give it a new id,
-   pick a cat from VALORTEK_CATEGORIES, and set type to 'Hardware', 'Software', or 'Service'.
+/* Valortek catalog: technology consulting & development.
+   To add an item: copy one entry in VALORTEK_PRODUCTS, give it a new id,
+   pick a cat from VALORTEK_CATEGORIES, and set type to 'Digital Product' or 'Professional Service'.
    It then appears in the menu, the catalog, its own detail page, and the contact form.
    Optional fields: specs (list of [label, value]), faq (list of [question, answer]). */
-window.VALORTEK_CATEGORIES = [
-  { id: 'operations', name: 'Run Operations', tagline: 'Tools and devices that make daily work faster and less manual.', img: 'assets/img/cap-digital.jpg' },
-  { id: 'insight', name: 'See & Decide', tagline: 'Data, maps, and AI that turn information into decisions.', img: 'assets/img/cap-analytics.jpg' },
-  { id: 'customers', name: 'Serve Customers', tagline: 'Portals, kiosks, and screens for the people you sell to.', img: 'assets/img/service-software.jpg' },
-  { id: 'protect', name: 'Stay Protected', tagline: 'Cloud, security, and backup that keep everything running.', img: 'assets/img/cap-resilience.jpg' },
-];
+(function () {
+  var I = {
+    compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+    flow: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M6 9v4a2 2 0 0 0 2 2h7"/></svg>',
+    road: '<svg viewBox="0 0 24 24"><path d="M4 20 9 4M20 20 15 4M12 6v2M12 11v2M12 16v2"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+    db: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
+    shield: '<svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    sync: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+    report: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+    target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>',
+    eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    flag: '<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+    lab: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>',
+    trend: '<svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+    map: '<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    portal: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 17h5"/></svg>',
+    form: '<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 7h4M10 11h4M10 15h2"/></svg>',
+    asset: '<svg viewBox="0 0 24 24"><path d="M3 8 12 3l9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+    code: '<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+    wrench: '<svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18a2.1 2.1 0 0 1-3-3z"/><path d="m10 15-5 5"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+  };
+  var DP = 'Digital Product', PS = 'Professional Service';
 
-window.VALORTEK_PRODUCTS = [
-  {
-    id: 'apps', cat: 'operations', type: 'Software', sub: 'Custom Business Applications', name: 'Custom Business Applications', img: 'assets/img/service-software.jpg',
-    icon: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>',
-    tagline: 'Software shaped around the way your team already works.',
-    short: 'Web and internal applications built for your own process, for when off-the-shelf software forces you to work around it.',
-    full: 'Most companies run at least one important process on a mix of spreadsheets, chat groups, and an old system nobody wants to touch. Packaged software rarely fits, so people work around it. We build applications that follow your process instead: approvals, orders, inventory, scheduling, customer portals, whatever the business actually needs. We start small, get a working version in front of real users quickly, and keep improving it from there.',
-    capabilities: [
-      'Internal tools for operations, finance, HR, and sales teams.',
-      'Customer and partner portals with their own logins and access levels.',
-      'Replacing or rebuilding an aging system without stopping daily work.',
-      'Connecting the new application to the systems you already use.',
-      'Clean, documented code that your own team or another vendor can maintain.',
-      'Ongoing improvements after launch, based on how people actually use it.'
-    ],
-    challenges: [
-      'A key process depends on one spreadsheet and one person who understands it.',
-      'The software you bought covers 70% of the need, and the rest is done by hand.',
-      'An old system is slow, hard to change, and the original developer is gone.',
-      'Customers or partners keep asking for status updates by phone or chat.'
-    ],
-    value: 'A tool that fits the process removes the workarounds. Work moves faster, mistakes drop, and the knowledge that used to sit in one person\'s head becomes part of the system.',
-    useCases: [
-      'A purchase request and approval app that replaces email chains.',
-      'A dealer portal where partners place orders and check stock themselves.',
-      'A scheduling system for technicians, rooms, or vehicles.',
-      'A rebuild of a legacy desktop application as a web application.'
-    ],
-    integration: 'Applications we build can feed the Data Platform & Dashboards solution directly, and pair well with Field & Mobile Apps when part of the work happens outside the office.',
-    faq: [
-      ['How long does a first version take?', 'For a focused tool, usually six to ten weeks to a version people can use. Bigger systems are split into phases so you are not waiting months for anything.'],
-      ['Who owns the code?', 'You do. We hand over the source code, documentation, and access to everything we set up.'],
-      ['Can you work with our existing developer?', 'Yes. We can take one part of the work, review existing code, or work alongside your team.']
-    ],
-    cta: 'Talk About Your Application'
-  },
-  {
-    id: 'digital', cat: 'operations', type: 'Software', sub: 'Field & Mobile Apps', name: 'Field & Mobile Apps', img: 'assets/img/cap-digital.jpg',
-    icon: '<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
-    tagline: 'For the people who do their work away from a desk.',
-    short: 'Mobile apps for inspections, deliveries, sales visits, and site reports, including places where the signal is weak.',
-    full: 'A lot of important information starts in the field: a technician\'s inspection, a salesperson\'s visit, a driver\'s proof of delivery. When it is collected on paper or sent as photos in a chat group, it arrives late and incomplete. We build mobile apps that make it quick to record the right information on the spot, work offline when there is no signal, and send everything to the office the moment a connection is back.',
-    capabilities: [
-      'Android and iOS apps, or a mobile web app when that is enough.',
-      'Offline mode with automatic sync when the connection returns.',
-      'Photos, signatures, barcodes, and GPS location attached to each record.',
-      'Forms that check answers on entry, so data arrives complete.',
-      'Supervisor view showing who did what, where, and when.',
-      'Device rollout, user training, and support after launch.'
-    ],
-    challenges: [
-      'Field reports arrive days late and need to be retyped.',
-      'Photos and notes are scattered across personal phones and chat groups.',
-      'Nobody can confirm a visit or inspection actually happened.',
-      'Teams work in areas with poor or no mobile signal.'
-    ],
-    value: 'Information from the field reaches the office the same day, already in a usable format. Supervisors spend less time chasing reports and more time acting on them.',
-    useCases: [
-      'Equipment inspection and maintenance checklists.',
-      'Proof of delivery with photo, signature, and location.',
-      'Sales visit reports and outlet audits.',
-      'Site progress reports for construction or installation work.'
-    ],
-    integration: 'Data from field apps flows straight into Data Platform & Dashboards, and can be shown on a map through Maps & Location Analytics.',
-    faq: [
-      ['Does it work without internet?', 'Yes. Records are saved on the device and sent automatically when the phone is back online.'],
-      ['Do we need to buy new phones?', 'Usually not. The apps run on ordinary Android or iOS phones your team already has.'],
-      ['Can we change the forms later?', 'Yes. Most form changes can be made without releasing a new version of the app.']
-    ],
-    cta: 'Discuss a Field App'
-  },
-  {
-    id: 'data', cat: 'insight', type: 'Software', sub: 'Data Platform & Dashboards', name: 'Data Platform & Dashboards', img: 'assets/img/cap-analytics.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3"/></svg>',
-    tagline: 'One set of numbers that everyone agrees on.',
-    short: 'Bring data from your applications and spreadsheets into one place, then turn it into dashboards that update on their own.',
-    full: 'When finance, sales, and operations each bring a different number to the same meeting, the problem is rarely the people. It is that the data lives in separate places and gets reconciled by hand. We connect your sources, clean up the definitions, and build dashboards that refresh automatically. Management gets one version of the truth, and the team that used to compile reports every month gets that time back.',
-    capabilities: [
-      'Connecting ERP, accounting, CRM, and operational systems.',
-      'A central data store sized to your volume and budget.',
-      'Agreed definitions for key figures, so everyone reads them the same way.',
-      'Dashboards for management, with drill-down for the teams behind them.',
-      'Scheduled reports and alerts when a figure moves out of range.',
-      'Access rights so each person sees only what they should.'
-    ],
-    challenges: [
-      'Different departments report different figures for the same thing.',
-      'Monthly reports take days to put together.',
-      'Management decisions wait for data that arrives too late.',
-      'Nobody is sure which spreadsheet is the latest one.'
-    ],
-    value: 'Less time compiling reports, faster decisions, and meetings spent on what to do next rather than on whose number is right.',
-    useCases: [
-      'A daily sales and margin dashboard across branches.',
-      'A monthly management report that builds itself.',
-      'Inventory and stock-age monitoring across warehouses.',
-      'Project cost tracking against budget.'
-    ],
-    integration: 'This is usually where other solutions end up: field apps, IoT sensors, and business applications all feed into the same platform.',
-    faq: [
-      ['Which dashboard tools do you use?', 'We work with the common commercial and open-source tools, and we start with any licenses you already have.'],
-      ['Our data is messy. Is that a problem?', 'It is normal. Part of every project is finding and fixing the gaps before anything goes on a dashboard.'],
-      ['How soon do we see something?', 'A first dashboard on real data usually takes a few weeks.']
-    ],
-    cta: 'Book a Data Review'
-  },
-  {
-    id: 'geospatial', cat: 'insight', type: 'Software', sub: 'Maps & Location Analytics', name: 'Maps & Location Analytics', img: 'assets/img/cap-geospatial.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    tagline: 'See your business on a map, not just in a table.',
-    short: 'Web maps of your sites, assets, customers, and service areas, connected to the business data behind them.',
-    full: 'If your business is spread across many locations, a list of addresses only tells you part of the story. Put the same data on a map and patterns show up quickly: which areas are underserved, which sites are close to each other, where problems keep coming back. We build web maps that sit on top of your existing data and are simple enough for non-specialists to use every day.',
-    capabilities: [
-      'Web maps of branches, assets, land, or customers.',
-      'Linking each point on the map to its records, photos, and history.',
-      'Coverage and catchment analysis for planning new locations.',
-      'Route and territory views for sales and service teams.',
-      'Importing and cleaning up existing map files and coordinates.',
-      'Map views embedded in your dashboards and applications.'
-    ],
-    challenges: [
-      'Asset or site data is kept in a spreadsheet with addresses nobody checks.',
-      'Expansion decisions are made without a clear view of existing coverage.',
-      'Field teams waste time finding locations.',
-      'Map files exist, but only one specialist can open them.'
-    ],
-    value: 'Planning conversations become clearer when everyone is looking at the same map. Location turns into something you can analyze, not just store.',
-    useCases: [
-      'An asset register for buildings, land, or equipment.',
-      'Branch and outlet performance by area.',
-      'Service coverage maps for distribution or utilities.',
-      'Plantation or field block mapping with productivity data.'
-    ],
-    integration: 'Works hand in hand with Field & Mobile Apps for collecting locations, and with Data Platform & Dashboards for the numbers behind each point.',
-    faq: [
-      ['Do we need GIS specialists on our team?', 'No. The maps are built for everyday users. We handle the technical setup.'],
-      ['Can you use the map data we already have?', 'Yes. We can bring in existing files, coordinates, and address lists and clean them up.'],
-      ['Is this only for large areas?', 'Not at all. It works just as well for one industrial site as for a national network.']
-    ],
-    cta: 'Talk About Your Map'
-  },
-  {
-    id: 'iot', cat: 'operations', type: 'Hardware', sub: 'IoT & Asset Monitoring', name: 'IoT & Asset Monitoring', img: 'assets/img/cat-connected.jpg',
-    icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>',
-    tagline: 'Know how your equipment is doing without walking over to check.',
-    short: 'Sensors and monitoring for machines, cold storage, energy use, and vehicles, with alerts when something needs attention.',
-    full: 'Many problems give early warning signs: a machine running hotter than usual, a freezer door left open, a generator using more fuel than it should. Without monitoring, those signs are only noticed after something breaks. We help you pick the right sensors, connect them, and show the readings on one screen, with alerts sent to the right person before a small issue becomes a costly one.',
-    capabilities: [
-      'Choosing sensors that fit the equipment and the environment.',
-      'Temperature, humidity, power, vibration, and location readings.',
-      'Live monitoring screens and history for each asset.',
-      'Alerts by app, email, or message when readings go out of range.',
-      'Usage and condition data for planning maintenance.',
-      'Connecting monitoring data to existing maintenance or ERP systems.'
-    ],
-    challenges: [
-      'Equipment failures are only discovered after they cause downtime.',
-      'Readings are written down by hand once a shift, if at all.',
-      'Energy bills are high but nobody knows where the power goes.',
-      'Goods are lost because storage conditions were not checked in time.'
-    ],
-    value: 'Fewer surprises, less unplanned downtime, and maintenance based on actual condition rather than guesswork or a fixed calendar.',
-    useCases: [
-      'Cold-chain monitoring for warehouses and delivery trucks.',
-      'Energy monitoring per building, floor, or production line.',
-      'Condition monitoring for pumps, motors, and generators.',
-      'Vehicle and equipment location tracking.'
-    ],
-    integration: 'Sensor data feeds Data Platform & Dashboards for trends and reporting, and Maps & Location Analytics when assets are spread across sites.',
-    faq: [
-      ['Do we have to replace our machines?', 'No. In most cases sensors are added to existing equipment.'],
-      ['What if the site has no internet?', 'There are options that work over mobile networks or long-range radio. We check this during the site review.'],
-      ['Can we start with a few machines?', 'Yes, and we recommend it. A small pilot shows what is worth monitoring before you scale up.']
-    ],
-    cta: 'Plan a Monitoring Pilot'
-  },
-  {
-    id: 'automation', cat: 'operations', type: 'Software', sub: 'Workflow Automation & Integration', name: 'Workflow Automation & Integration', img: 'assets/img/service-integration.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg>',
-    tagline: 'Let your systems talk to each other so people don\'t have to.',
-    short: 'Connect the applications you already use and automate the repetitive steps between them.',
-    full: 'A surprising amount of office time goes into copying data from one system to another: orders from email into the ERP, invoices into accounting, new employees into five different tools. Each step is small, but together they eat hours every week and create errors. We connect your systems and automate those steps, so data moves on its own and people only step in when a decision is needed.',
-    capabilities: [
-      'Integration between ERP, accounting, CRM, e-commerce, and HR systems.',
-      'Digital approval flows with clear status and history.',
-      'Automatic document generation: quotations, letters, and reports.',
-      'Scheduled data transfers and checks between systems.',
-      'Notifications to the right person at the right step.',
-      'Monitoring so you know when an integration stops working.'
-    ],
-    challenges: [
-      'Staff spend hours retyping the same data into different systems.',
-      'Approvals get stuck because nobody knows whose turn it is.',
-      'Errors creep in every time data is copied by hand.',
-      'Systems from different vendors don\'t share information.'
-    ],
-    value: 'Hours of manual work handed back to your team every week, fewer copy-paste errors, and processes that keep moving even when someone is out of the office.',
-    useCases: [
-      'Online orders flowing straight into stock and accounting.',
-      'Employee onboarding that sets up accounts across all tools.',
-      'Purchase approvals with automatic budget checks.',
-      'Daily reconciliation between bank statements and the ledger.'
-    ],
-    integration: 'Often the first step before Data Platform & Dashboards, and a natural partner to Custom Business Applications when a process needs a new screen.',
-    faq: [
-      ['Our systems are from different vendors. Can they still connect?', 'Usually yes, through their APIs, database exports, or file exchanges. We check each one before promising anything.'],
-      ['What happens if one system is down?', 'The integration waits and retries, and someone gets notified if it can\'t recover.'],
-      ['Is this the same as RPA?', 'Sometimes we use RPA, but we prefer direct integrations where possible because they break less often.']
-    ],
-    cta: 'Map Out Your Workflow'
-  },
-  {
-    id: 'ai', cat: 'insight', type: 'Software', sub: 'AI for Documents & Everyday Work', name: 'AI for Documents & Everyday Work', img: 'assets/img/cap-data.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
-    tagline: 'Practical AI for the paperwork that slows everyone down.',
-    short: 'Read invoices, contracts, and forms automatically, search internal documents in plain language, and draft routine replies.',
-    full: 'AI is most useful when it takes over the dull, repetitive parts of the job. We focus on practical uses with a clear payback: pulling data out of invoices and forms, finding the right clause in a pile of contracts, answering common internal questions from your own documents. Every solution keeps a person in the loop for anything that matters, and your data stays under your control.',
-    capabilities: [
-      'Extracting data from invoices, receipts, and scanned forms.',
-      'Searching company documents by asking questions in plain language.',
-      'Summarizing long reports, contracts, and meeting notes.',
-      'Drafting routine emails and replies for staff to review.',
-      'Sorting and routing incoming documents and requests.',
-      'Clear rules on what data the AI can and cannot access.'
-    ],
-    challenges: [
-      'Staff retype data from hundreds of documents every month.',
-      'Finding information in old files takes longer than it should.',
-      'The same internal questions get asked again and again.',
-      'You want to use AI, but not by sending company data to unknown tools.'
-    ],
-    value: 'Less time on paperwork and searching, faster turnaround on documents, and an AI setup your management can actually approve.',
-    useCases: [
-      'Invoice data captured straight into the accounting system.',
-      'An internal assistant that answers policy and procedure questions.',
-      'Contract review support that flags key dates and terms.',
-      'Customer email sorting and draft replies for the service team.'
-    ],
-    integration: 'Works well with Workflow Automation & Integration, which carries the extracted data to the right system, and with Custom Business Applications.',
-    faq: [
-      ['Will our data be used to train public AI models?', 'No. We set up the solution so your documents stay private, and we explain exactly where data is processed.'],
-      ['How accurate is it?', 'It depends on the documents. We measure accuracy on your own samples during a pilot, and people review anything below a set confidence level.'],
-      ['Do we need a big budget?', 'No. A focused pilot on one document type is usually the best way to start.']
-    ],
-    cta: 'Try an AI Pilot'
-  },
-  {
-    id: 'immersive', cat: 'insight', type: 'Service', sub: '3D & Digital Twins', name: '3D & Digital Twins', img: 'assets/img/cap-immersive.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',
-    tagline: 'Show a building or site in a way anyone can understand.',
-    short: '3D models of buildings, plants, and project sites, linked to live data for operations and presentations.',
-    full: 'Drawings and spreadsheets are hard to read for anyone who isn\'t an engineer. A 3D model makes a building, plant, or project site easy to understand at a glance, whether you are presenting to investors or helping a facility team find the right valve. We build 3D models and connect them to your maintenance, occupancy, or sensor data, so the model stays useful long after the presentation is over.',
-    capabilities: [
-      '3D models from drawings, scans, or site surveys.',
-      'Interactive web viewers that run in a normal browser.',
-      'Linking rooms, equipment, and areas to their records.',
-      'Showing sensor or occupancy data on the model.',
-      'Before-and-after views for planned changes.',
-      'Presentation versions for sales, investors, or stakeholders.'
-    ],
-    challenges: [
-      'Stakeholders struggle to picture a project from 2D drawings.',
-      'Facility teams lose time locating equipment and records.',
-      'Information about a building is spread across many files.',
-      'Planned changes are hard to explain before they are built.'
-    ],
-    value: 'Faster agreement on plans, clearer presentations, and a single visual reference for everyone who manages the site.',
-    useCases: [
-      'Property development presentations and virtual tours.',
-      'Facility models linked to maintenance history.',
-      'Plant layout planning before equipment is moved.',
-      'Office space and occupancy planning.'
-    ],
-    integration: 'Pulls live readings from IoT & Asset Monitoring and records from Data Platform & Dashboards.',
-    faq: [
-      ['Do we need special hardware to view it?', 'No. The models open in a normal web browser on a laptop or tablet.'],
-      ['We only have PDF drawings. Is that enough?', 'Often yes. If more detail is needed, we can arrange a site survey or scan.'],
-      ['Can the model be updated later?', 'Yes. We hand over the files so the model can grow with the site.']
-    ],
-    cta: 'Discuss a 3D Project'
-  },
-  {
-    id: 'cloud', cat: 'protect', type: 'Service', sub: 'Cloud, Security & Backup', name: 'Cloud, Security & Backup', img: 'assets/img/cap-resilience.jpg',
-    icon: '<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M10 14l1.5 1.5L15 12"/></svg>',
-    tagline: 'A solid base under everything else you run.',
-    short: 'Moving applications to the cloud, setting up access and security properly, and making sure data can be restored when something goes wrong.',
-    full: 'New applications and dashboards are only as reliable as what they run on. We help you decide what belongs in the cloud and what should stay on-site, move it carefully, and set it up so it is secure and affordable to run. Backups are tested, not just scheduled, and access is limited to the people who need it. The goal is simple: things keep working, and if they don\'t, you can recover quickly.',
-    capabilities: [
-      'Cloud readiness review and migration planning.',
-      'Moving applications and data with minimal downtime.',
-      'User access, multi-factor login, and permission reviews.',
-      'Backup setup with regular restore tests.',
-      'Cost reviews to stop paying for unused cloud resources.',
-      'Recovery plans for your most important systems.'
-    ],
-    challenges: [
-      'Servers in the office are old and nobody wants to touch them.',
-      'Cloud bills keep growing without a clear reason.',
-      'Former employees still have access to company systems.',
-      'Backups exist, but nobody has checked whether they restore.'
-    ],
-    value: 'Fewer outages, lower running costs, and confidence that a hardware failure or mistake won\'t take the business offline for days.',
-    useCases: [
-      'Moving an on-premise application to a cloud provider.',
-      'Setting up company-wide sign-in with multi-factor login.',
-      'Monthly backup restore tests with a short written report.',
-      'A cloud cost review that trims unused resources.'
-    ],
-    integration: 'Every other solution runs on this foundation. We plan it alongside new applications so they start out secure and backed up.',
-    faq: [
-      ['Should everything move to the cloud?', 'Not necessarily. Some systems are cheaper or simpler to keep on-site. We recommend case by case.'],
-      ['Which cloud providers do you work with?', 'The major international providers and local data centers. The choice depends on cost, regulation, and where your users are.'],
-      ['Can you look after it after the migration?', 'Yes, through a support agreement, or we can hand it over to your IT team with full documentation.']
-    ],
-    cta: 'Review Your Setup'
-  },
+  window.VALORTEK_CATEGORIES = [
+    { id: 'consulting', name: 'Consulting & Advisory', tagline: 'Understand the business before choosing the technology.', img: 'assets/img/service-training.jpg' },
+    { id: 'data', name: 'Data Management', tagline: 'Establish consistent, useful information across organizational systems.', img: 'assets/img/service-data.jpg' },
+    { id: 'reporting', name: 'Management Reporting', tagline: 'Give management a clear view of performance and priorities.', img: 'assets/img/cap-analytics.jpg' },
+    { id: 'analytics', name: 'Business Intelligence & Analytics', tagline: 'Explore performance, trends and business scenarios.', img: 'assets/img/cap-data.jpg' },
+    { id: 'development', name: 'Application Development', tagline: 'Create practical digital tools around the way people work.', img: 'assets/img/service-software.jpg' },
+    { id: 'improvement', name: 'Digital Advisory & Improvement', tagline: 'Improve existing applications and information processes.', img: 'assets/img/service-maintenance.jpg' }
+  ];
 
-  {
-    id: 'devices', cat: 'operations', type: 'Hardware', sub: 'Rugged Tablets & Field Devices', name: 'Rugged Tablets & Field Devices', img: 'assets/img/cap-digital.jpg',
-    icon: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 18h6M8 7h8"/></svg>',
-    tagline: 'Devices that survive the places your team actually works.',
-    short: 'Rugged tablets, handheld scanners, and printers for warehouses, sites, and field teams, supplied and set up with your apps.',
-    full: 'Consumer phones crack, overheat, and run out of battery halfway through a shift. We supply rugged tablets, barcode scanners, mobile printers, and accessories chosen for your environment, then load them with your apps, lock them down, and hand them over ready to use. When something breaks, we handle the repair or swap.',
-    capabilities: ['Rugged tablets and phones for outdoor and industrial use.', 'Handheld barcode and RFID scanners.', 'Mobile receipt and label printers.', 'Device setup with your apps and settings preloaded.', 'Central management to lock, update, or wipe devices.', 'Repair and replacement handling.'],
-    challenges: ['Staff phones break or go missing in the field.', 'Scanning and printing slow down every delivery or stock count.', 'Each device is set up differently and nobody tracks them.', 'Batteries do not last a full shift.'],
-    value: 'Fewer broken devices, faster scanning and printing, and a fleet you can manage from one place.',
-    useCases: ['Scanners and printers for a warehouse team.', 'Rugged tablets for site inspections.', 'Proof-of-delivery devices for drivers.', 'Shared tablets for a production line.'],
-    integration: 'Pairs with Field & Mobile Apps, and feeds data into Data Platform & Dashboards.',
-    specs: [['Supply', 'New devices from major manufacturers'], ['Setup', 'Apps, accounts, and security preloaded'], ['Support', 'Repair, swap, and warranty handling']],
-    faq: [['Can you work with devices we already own?', 'Yes. We can manage existing devices and add new ones over time.'], ['Do you offer rental?', 'Ask us. For some projects, rental or installment options make more sense than buying.']],
-    cta: 'Ask About Devices'
-  },
-  {
-    id: 'portals', cat: 'customers', type: 'Software', sub: 'Customer & Dealer Portals', name: 'Customer & Dealer Portals', img: 'assets/img/service-software.jpg',
-    icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></svg>',
-    tagline: 'Let customers help themselves, any time of day.',
-    short: 'Online portals where customers and dealers place orders, track deliveries, download invoices, and raise requests.',
-    full: 'Every order status asked by phone and every invoice resent by email is time your team could spend elsewhere. A portal gives customers and dealers their own login to see prices, place orders, track deliveries, and download documents, with the information coming straight from your existing systems.',
-    capabilities: ['Online ordering with customer-specific prices.', 'Order and delivery tracking.', 'Invoice and document downloads.', 'Service and complaint requests.', 'Connection to your ERP or accounting system.', 'Mobile-friendly design.'],
-    challenges: ['The sales team spends hours answering status questions.', 'Orders arrive by chat and are retyped.', 'Dealers ask for the same documents again and again.', 'Customers want to order outside office hours.'],
-    value: 'Fewer calls and messages, cleaner orders, and customers who can get what they need without waiting.',
-    useCases: ['A dealer ordering portal for a distributor.', 'A customer account area for a service company.', 'A spare-parts ordering site.', 'A complaint and warranty tracking portal.'],
-    integration: 'Connects to Workflow Automation & Integration so orders flow straight into your back office.',
-    faq: [['Will it work with our ERP?', 'Usually yes. We check the connection options before quoting.'], ['Can each dealer see different prices?', 'Yes. Prices, products, and documents can be set per customer.']],
-    cta: 'Plan a Portal'
-  },
-  {
-    id: 'kiosks', cat: 'customers', type: 'Hardware', sub: 'Kiosks & Digital Signage', name: 'Kiosks & Digital Signage', img: 'assets/img/cap-immersive.jpg',
-    icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M12 15v6M8 21h8"/></svg>',
-    tagline: 'Screens that inform, queue, and sell for you.',
-    short: 'Self-service kiosks, queue systems, and digital signage for lobbies, outlets, and showrooms, with content you can update remotely.',
-    full: 'Printed posters go out of date and front desks get crowded. We supply and install self-service kiosks, queue displays, and digital signage screens, connect them to a simple content system, and set them up so your team can change what is shown from a browser, across one site or a hundred.',
-    capabilities: ['Self-service kiosks for check-in, ordering, or registration.', 'Queue number and calling displays.', 'Digital signage screens and video walls.', 'Remote content scheduling across locations.', 'Installation, mounting, and cabling.', 'Maintenance and screen health monitoring.'],
-    challenges: ['Long queues at the front desk or counter.', 'Promotions are printed and quickly outdated.', 'Each outlet shows different, unmanaged content.', 'Visitors cannot find information without asking staff.'],
-    value: 'Shorter queues, consistent messaging across every location, and content that changes in minutes instead of weeks.',
-    useCases: ['A visitor check-in kiosk for an office lobby.', 'Queue displays for a service center.', 'Menu and promotion screens across outlets.', 'Product showcase screens in a showroom.'],
-    integration: 'Kiosks can feed Customer & Dealer Portals and Data Platform & Dashboards with visit and order data.',
-    specs: [['Formats', 'Floor-standing, wall-mounted, and countertop'], ['Content', 'Updated remotely from a browser'], ['Service', 'Installation and maintenance included on request']],
-    faq: [['Can you install in several cities?', 'Yes. We plan rollouts across multiple locations.'], ['Can we use our own content?', 'Yes. Your team uploads and schedules it, or we can do it for you.']],
-    cta: 'Discuss a Kiosk or Screen'
-  },
-  {
-    id: 'identity', cat: 'protect', type: 'Software', sub: 'Access & Identity Management', name: 'Access & Identity Management', img: 'assets/img/cap-cyber.jpg',
-    icon: '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
-    tagline: 'The right people in, everyone else out.',
-    short: 'One sign-in for company systems, multi-factor login, and a clear record of who can access what.',
-    full: 'As companies add applications, passwords multiply and former employees keep access longer than they should. We set up single sign-on, multi-factor login, and simple processes for adding and removing people, so access is controlled from one place and reviewed regularly.',
-    capabilities: ['Single sign-on across business applications.', 'Multi-factor login for staff and partners.', 'Joiner and leaver processes.', 'Role-based access rules.', 'Regular access reviews and reports.', 'Password manager rollout.'],
-    challenges: ['Staff juggle too many passwords.', 'Former employees still have accounts.', 'Nobody can say who has access to what.', 'Auditors ask for access records you cannot produce.'],
-    value: 'Less password hassle, faster onboarding, and access you can prove is under control.',
-    useCases: ['Company-wide single sign-on.', 'Multi-factor login for remote access.', 'Automatic account removal when staff leave.', 'Quarterly access review reports.'],
-    integration: 'Part of the Cloud, Security & Backup foundation, and protects every other solution in the catalog.',
-    faq: [['Does this work with Microsoft 365 or Google Workspace?', 'Yes, and with most modern business applications.'], ['Is it hard for staff?', 'Most find it easier: one sign-in instead of many passwords.']],
-    cta: 'Tighten Access Control'
-  },
-];
+  window.VALORTEK_PRODUCTS = [
+    /* ---------- 01 Consulting & Advisory ---------- */
+    {
+      id: 'strategic-advisory', cat: 'consulting', type: PS, name: 'Strategic Advisory', img: 'assets/img/service-training.jpg', icon: I.compass,
+      tagline: 'A clear direction before any money is spent on technology.',
+      short: 'Technology consulting covering business requirements, information systems, technology planning and development strategy.',
+      full: 'Technology decisions are easier when the business question is clear. We work with management to understand objectives, current processes and the information people need, then translate that into practical requirements and recommendations. The result is a documented basis for deciding what to build, what to buy and what to leave as it is.',
+      capabilities: ['Discussions with management and key users to define objectives.', 'Review of current information systems and how they are used.', 'Business and information requirements, written in plain language.', 'Options for building, configuring or improving existing systems.', 'Recommendations with priorities, dependencies and indicative effort.'],
+      challenges: ['Several departments are asking for new systems at the same time.', 'Past technology projects delivered tools that people did not use.', 'Management needs an independent view before approving a budget.'],
+      value: 'Decisions are based on documented requirements instead of vendor presentations, and later projects start with a shared understanding of what is needed.',
+      useCases: ['Defining requirements before a new information system.', 'Reviewing technology priorities for the coming year.', 'Preparing a development strategy for a growing organization.'],
+      integration: 'Often followed by a Digital Roadmap, or used to define the scope of Custom Development.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Requirements and recommendations'], ['Engagement', 'Advisory assignment']],
+      cta: 'Discuss Your Requirements'
+    },
+    {
+      id: 'process-review', cat: 'consulting', type: PS, name: 'Process Review', img: 'assets/img/service-integration.jpg', icon: I.flow,
+      tagline: 'See where work slows down and where information goes missing.',
+      short: 'Assessment of existing business processes to identify inefficiencies, information gaps and opportunities for improvement.',
+      full: 'Many problems that look like technology problems start in the process itself: repeated data entry, unclear approvals, or reports assembled by hand. We map how work actually moves through the organization, identify where time and information are lost, and point out which improvements need a system and which need only a change in practice.',
+      capabilities: ['Interviews and walkthroughs with the people who do the work.', 'Process maps showing steps, handovers and information used.', 'Identification of duplication, delays and manual workarounds.', 'Gap assessment between current and desired practice.', 'Improvement options ranked by effort and impact.'],
+      challenges: ['The same data is typed into several spreadsheets.', 'Approvals take longer than anyone can explain.', 'Each team describes the process differently.'],
+      value: 'A shared, documented view of how work is done today, and a clear list of improvements worth pursuing.',
+      useCases: ['Reviewing a purchase-to-payment process.', 'Mapping a reporting cycle that relies on manual consolidation.', 'Assessing an approval process before automating it.'],
+      integration: 'Findings often lead to WorkFlow or AutoProcess, or to a wider Digital Roadmap.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Process map and gap assessment'], ['Engagement', 'Advisory assignment']],
+      cta: 'Review a Process'
+    },
+    {
+      id: 'digital-roadmap', cat: 'consulting', type: PS, name: 'Digital Roadmap', img: 'assets/img/hero-solutions.jpg', icon: I.road,
+      tagline: 'A sequence of practical steps instead of one large project.',
+      short: 'Structured technology plans based on organizational priorities, existing systems and future requirements.',
+      full: 'A roadmap turns a list of ideas into an ordered plan. We consider organizational priorities, the systems already in place, available budget and the capacity of the team, then arrange initiatives into phases that each deliver something useful. The plan stays realistic because every step is tied to a business need.',
+      capabilities: ['Consolidation of technology ideas and requests across departments.', 'Assessment of dependencies between initiatives.', 'Phasing based on priority, readiness and resources.', 'Indicative scope for each phase.', 'Review points for adjusting the plan over time.'],
+      challenges: ['Too many initiatives compete for the same budget.', 'Systems were added one at a time without an overall plan.', 'Management wants to know what comes first and why.'],
+      value: 'A prioritized plan that management can approve, track and adjust, with each phase building on the previous one.',
+      useCases: ['A multi-year plan for information systems.', 'Phasing the replacement of several older applications.', 'Planning the move from spreadsheets to integrated reporting.'],
+      integration: 'Builds on Strategic Advisory and System Assessment findings.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Prioritized development roadmap'], ['Engagement', 'Advisory assignment']],
+      cta: 'Plan a Roadmap'
+    },
+    {
+      id: 'system-assessment', cat: 'consulting', type: PS, name: 'System Assessment', img: 'assets/img/cap-cyber.jpg', icon: I.check,
+      tagline: 'An honest look at the applications you already have.',
+      short: 'Evaluation of existing applications, information architecture, system performance and development requirements.',
+      full: 'Before replacing or extending a system, it helps to know what it does well and where it falls short. We review the application, its data structure, how it connects to other systems and how users experience it. The assessment explains whether the system should be kept, improved or replaced, and what each option involves.',
+      capabilities: ['Review of application functions against current needs.', 'Assessment of data structure and information architecture.', 'Observation of performance and common user issues.', 'Review of interfaces with other systems.', 'Options to keep, improve or replace, with considerations for each.'],
+      challenges: ['An important application is slow and difficult to change.', 'Nobody is sure what the system actually contains.', 'A replacement is being considered but the risks are unclear.'],
+      value: 'A factual basis for deciding what to do with an existing system, before committing to new development.',
+      useCases: ['Assessing an in-house application before an upgrade.', 'Reviewing several systems that hold overlapping data.', 'Evaluating whether a system can support new reporting needs.'],
+      integration: 'Commonly followed by Modernize, AppConnect or a Digital Roadmap.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'System assessment report'], ['Engagement', 'Advisory assignment']],
+      cta: 'Assess a System'
+    },
+
+    /* ---------- 02 Data Management ---------- */
+    {
+      id: 'datahub', cat: 'data', type: DP, name: 'DataHub', img: 'assets/img/service-data.jpg', icon: I.db,
+      tagline: 'One structured place for information that now sits in many systems.',
+      short: 'A centralized data management platform that consolidates information from multiple business sources into a structured environment.',
+      full: 'Reports are only as reliable as the data behind them. DataHub brings information from business applications, databases and spreadsheets into one structured environment, with agreed definitions and regular updates. Reporting and analysis tools can then draw from a single, consistent source.',
+      capabilities: ['Connections to agreed business applications and files.', 'A structured data model with documented definitions.', 'Scheduled updates from each source.', 'Basic checks on completeness and consistency.', 'A consistent source for reporting and analytics tools.'],
+      challenges: ['Each department reports a different figure for the same measure.', 'Preparing a monthly report means copying data from several systems.', 'Historical data is scattered and hard to compare.'],
+      value: 'Information becomes easier to find, compare and trust, and reporting work moves from collecting data to understanding it.',
+      useCases: ['Consolidating sales, finance and operations data.', 'Bringing branch data into one structure.', 'Preparing a data foundation for dashboards.'],
+      integration: 'Feeds ReportDesk, ExecutiveView and Insight, and works together with DataQuality and MasterSync.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Consolidated data repository'], ['Delivery', 'Configured to agreed data sources']],
+      cta: 'Discuss DataHub'
+    },
+    {
+      id: 'dataquality', cat: 'data', type: DP, name: 'DataQuality', img: 'assets/img/cap-data.jpg', icon: I.shield,
+      tagline: 'Find inconsistencies before they reach a report.',
+      short: 'A data validation and monitoring application for identifying inconsistencies, managing corrections and maintaining data quality.',
+      full: 'Small errors in source data become large errors in management reports. DataQuality applies agreed validation rules to incoming information, records issues in a register and routes them to the people responsible for correcting them. Over time, the organization can see where data problems come from and whether they are being resolved.',
+      capabilities: ['Configurable validation rules for agreed data sets.', 'An issue register with ownership and status.', 'Correction workflow between data users and data owners.', 'Summaries of recurring data issues.', 'History of corrections for review.'],
+      challenges: ['Reports are questioned because figures do not reconcile.', 'Errors are corrected in the report instead of at the source.', 'No one knows who is responsible for fixing data.'],
+      value: 'Fewer surprises in reports, clearer responsibility for data, and a record that shows quality improving over time.',
+      useCases: ['Validating customer and supplier records.', 'Checking monthly operational data before reporting.', 'Monitoring completeness of field submissions.'],
+      integration: 'Works alongside DataHub and supports the policies set through Data Governance Advisory.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Validation rules and issue register'], ['Delivery', 'Configured to agreed data sets']],
+      cta: 'Discuss DataQuality'
+    },
+    {
+      id: 'mastersync', cat: 'data', type: DP, name: 'MasterSync', img: 'assets/img/service-integration.jpg', icon: I.sync,
+      tagline: 'The same customer, product or location, recorded the same way everywhere.',
+      short: 'A master data management solution for maintaining consistent reference data across departments and business applications.',
+      full: 'When each application keeps its own list of customers, products or locations, the lists slowly drift apart. MasterSync maintains a single reference version of key records, controls how changes are made and keeps a history of each change, so departments and systems work from the same definitions.',
+      capabilities: ['Central maintenance of agreed master records.', 'Controlled requests and approvals for changes.', 'Change history for each record.', 'Distribution of reference data to connected applications where agreed.', 'Duplicate identification and consolidation support.'],
+      challenges: ['The same customer appears under different names in different systems.', 'Product codes differ between departments.', 'Nobody can say which list is the correct one.'],
+      value: 'Consistent reference data across the organization, with clear control over who changes what and when.',
+      useCases: ['Maintaining one customer master across sales and finance.', 'Standardizing product or material codes.', 'Keeping a single list of sites and locations.'],
+      integration: 'Supports DataHub and AppConnect, and follows the standards set in Data Governance Advisory.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Master records and change history'], ['Delivery', 'Configured to agreed record types']],
+      cta: 'Discuss MasterSync'
+    },
+    {
+      id: 'data-governance', cat: 'data', type: PS, name: 'Data Governance Advisory', img: 'assets/img/hero-about.jpg', icon: I.book,
+      tagline: 'Agree who owns the data and how it should be maintained.',
+      short: 'Development of data standards, ownership structures, validation procedures and information management policies.',
+      full: 'Technology alone does not keep data reliable. Clear ownership, shared definitions and simple procedures do. We help the organization agree on these, document them in a practical form and fit them to the way people already work, so that data management becomes part of daily routine rather than a separate exercise.',
+      capabilities: ['Data ownership and responsibility structure.', 'Shared definitions for key data and measures.', 'Validation and correction procedures.', 'Information management policies sized to the organization.', 'Guidance for applying the framework in existing systems.'],
+      challenges: ['Departments use the same term to mean different things.', 'Data responsibilities are unclear once records are entered.', 'There are policies on paper but they are not followed.'],
+      value: 'A governance framework people can actually follow, giving data a clear owner and a clear standard.',
+      useCases: ['Establishing a data dictionary for management measures.', 'Assigning data owners across departments.', 'Preparing procedures before a new reporting system.'],
+      integration: 'Sets the standards applied through DataHub, DataQuality and MasterSync.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Governance framework'], ['Engagement', 'Advisory assignment']],
+      cta: 'Discuss Data Governance'
+    },
+
+    /* ---------- 03 Management Reporting ---------- */
+    {
+      id: 'reportdesk', cat: 'reporting', type: DP, name: 'ReportDesk', img: 'assets/img/cap-analytics.jpg', icon: I.report,
+      tagline: 'Prepare, consolidate and distribute reports from one place.',
+      short: 'A centralized reporting application for preparing, consolidating and distributing executive and operational reports.',
+      full: 'Regular reports often depend on a few people assembling files by hand each month. ReportDesk provides standard templates, draws data from agreed sources, and distributes finished reports to the right readers on a schedule. Report preparation becomes consistent and less dependent on individual effort.',
+      capabilities: ['Standard report templates for recurring needs.', 'Data drawn from agreed sources.', 'Scheduled preparation and distribution.', 'Access control by role or department.', 'An archive of previous reporting periods.'],
+      challenges: ['Monthly reports take days to assemble.', 'Report formats change depending on who prepares them.', 'Readers receive reports late or in different versions.'],
+      value: 'Reports arrive on time in a consistent format, and the team spends less time on preparation.',
+      useCases: ['Monthly management report packs.', 'Weekly operational reports for branches.', 'Board reporting templates.'],
+      integration: 'Draws from DataHub and complements ExecutiveView and Scorecard.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Scheduled reports and templates'], ['Delivery', 'Configured to agreed reports']],
+      cta: 'Discuss ReportDesk'
+    },
+    {
+      id: 'scorecard', cat: 'reporting', type: DP, name: 'Scorecard', img: 'assets/img/hero-products.jpg', icon: I.target,
+      tagline: 'Targets, results and exceptions on one page.',
+      short: 'A performance management application for tracking KPIs, organizational targets, achievements and performance exceptions.',
+      full: 'Performance discussions are more productive when everyone looks at the same figures. Scorecard records agreed KPIs and targets, tracks actual results for each period and highlights measures that need attention. Units can see their own performance, and management can see the whole organization.',
+      capabilities: ['KPI definitions with owners and targets.', 'Periodic recording of actual results.', 'Highlighting of measures outside agreed thresholds.', 'Views by unit, department or organization.', 'Notes and explanations for variances.'],
+      challenges: ['KPIs are tracked in separate spreadsheets for each unit.', 'Targets and results are hard to compare across periods.', 'Performance reviews spend more time on figures than on actions.'],
+      value: 'A consistent view of performance against target, with attention directed to the measures that matter.',
+      useCases: ['Organization-wide KPI tracking.', 'Departmental performance reviews.', 'Monitoring of annual work plan targets.'],
+      integration: 'Uses measures defined through Reporting Advisory and data from DataHub.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'KPI scorecards'], ['Delivery', 'Configured to agreed KPIs']],
+      cta: 'Discuss Scorecard'
+    },
+    {
+      id: 'executiveview', cat: 'reporting', type: DP, name: 'ExecutiveView', img: 'assets/img/cap-digital.jpg', icon: I.eye,
+      tagline: 'The overview management actually asks for.',
+      short: 'An executive information system that provides management with a consolidated view of organizational performance and key indicators.',
+      full: 'Senior management needs a short, reliable summary rather than a collection of detailed reports. ExecutiveView brings together the key indicators agreed with management, presents them in a clear overview and allows readers to look one level deeper when a figure needs explanation.',
+      capabilities: ['A consolidated overview of agreed key indicators.', 'Comparison with targets and previous periods.', 'Drill-down to supporting detail.', 'Access suited to management roles.', 'Accessible from desktop and mobile browsers.'],
+      challenges: ['Management receives many reports but no single summary.', 'Key figures arrive at different times from different units.', 'Questions about a figure take days to answer.'],
+      value: 'Management sees the organization at a glance, with the detail available when it is needed.',
+      useCases: ['A management overview for regular leadership meetings.', 'A consolidated view across business units.', 'A summary of operational and financial indicators.'],
+      integration: 'Built on DataHub, and often paired with Scorecard and ReportDesk.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Executive overview'], ['Delivery', 'Configured to agreed indicators']],
+      cta: 'Discuss ExecutiveView'
+    },
+    {
+      id: 'progresstrack', cat: 'reporting', type: DP, name: 'ProgressTrack', img: 'assets/img/service-maintenance.jpg', icon: I.flag,
+      tagline: 'Milestones, deliverables and action items, kept up to date.',
+      short: 'A monitoring application for tracking project milestones, work progress, deliverables and management action items.',
+      full: 'Projects and management decisions generate commitments that are easy to lose track of. ProgressTrack records milestones, deliverables and action items with owners and due dates, collects regular updates and shows what is on track, what is late and what needs a decision.',
+      capabilities: ['Milestones and deliverables with owners and dates.', 'Action items from management meetings.', 'Regular progress updates from responsible staff.', 'Overdue and at-risk items highlighted.', 'Summary views for management review.'],
+      challenges: ['Action items from meetings are forgotten.', 'Project status is collected through repeated follow-up messages.', 'It is unclear which initiatives are behind schedule.'],
+      value: 'Commitments stay visible, follow-up takes less effort and management can focus on items that need attention.',
+      useCases: ['Tracking a portfolio of internal projects.', 'Monitoring action items from leadership meetings.', 'Following progress of an annual work program.'],
+      integration: 'Can feed progress summaries into ExecutiveView and ReportDesk.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Milestone and action register'], ['Delivery', 'Configured to agreed structure']],
+      cta: 'Discuss ProgressTrack'
+    },
+    {
+      id: 'reporting-advisory', cat: 'reporting', type: PS, name: 'Reporting Advisory', img: 'assets/img/hero-services.jpg', icon: I.chart,
+      tagline: 'Decide what should be measured before deciding how to show it.',
+      short: 'Design and development of management reporting frameworks, performance indicators, reporting templates and review procedures.',
+      full: 'Good reports start with clear questions. We work with management to agree what needs to be monitored, define indicators and their calculation, design report layouts and set the review routine. The framework can be applied in existing tools or in a new reporting application.',
+      capabilities: ['Identification of management information needs.', 'Indicator definitions, formulas and data sources.', 'Report and dashboard layouts.', 'Reporting calendar and review procedures.', 'Guidance for implementation in reporting tools.'],
+      challenges: ['Reports contain many figures but few answers.', 'Indicators are calculated differently by each unit.', 'Management meetings lack a consistent reporting routine.'],
+      value: 'A reporting framework that answers management questions consistently and can be maintained over time.',
+      useCases: ['Designing a KPI framework for a new period.', 'Reworking an existing management report pack.', 'Defining indicators before building dashboards.'],
+      integration: 'Provides the definitions used in Scorecard, ReportDesk and ExecutiveView.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Reporting framework'], ['Engagement', 'Advisory assignment']],
+      cta: 'Discuss Reporting'
+    },
+
+    /* ---------- 04 Business Intelligence & Analytics ---------- */
+    {
+      id: 'insight', cat: 'analytics', type: DP, name: 'Insight', img: 'assets/img/cap-data.jpg', icon: I.chart,
+      tagline: 'Interactive dashboards for performance, trends and operations.',
+      short: 'An interactive business intelligence platform for analyzing organizational performance, business trends and operational information.',
+      full: 'Insight lets teams explore their own data through interactive dashboards. Users can filter by period, unit or product, compare results and follow a trend back to its source, without waiting for a new report to be prepared.',
+      capabilities: ['Interactive dashboards built around agreed questions.', 'Filters by period, unit, product or region.', 'Comparisons over time and against targets.', 'Drill-down from summary to detail.', 'Role-based access to data and views.'],
+      challenges: ['Every new question requires a new report request.', 'Teams export data to spreadsheets to analyze it.', 'Trends are noticed too late to act on.'],
+      value: 'Teams answer their own questions faster, and analysis is based on the same data across the organization.',
+      useCases: ['Sales performance by region and product.', 'Operational dashboards for branch managers.', 'Monitoring of service levels and workloads.'],
+      integration: 'Draws from DataHub and complements Analysis Studio and ForecastIQ.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Interactive dashboards'], ['Delivery', 'Configured to agreed data and views']],
+      cta: 'Discuss Insight'
+    },
+    {
+      id: 'analysis-studio', cat: 'analytics', type: DP, name: 'Analysis Studio', img: 'assets/img/cap-analytics.jpg', icon: I.lab,
+      tagline: 'A working environment for deeper analysis.',
+      short: 'A configurable analytical environment for exploring business data, developing analytical models and evaluating business scenarios.',
+      full: 'Some questions need more than a dashboard. Analysis Studio gives analysts a prepared environment with access to agreed data, tools for building analytical models and a way to compare business scenarios. Results can be shared with management or moved into regular reporting.',
+      capabilities: ['Prepared access to agreed data sets.', 'Tools for building and documenting analytical models.', 'Scenario comparison for planning discussions.', 'Sharing of findings with decision makers.', 'Transfer of useful analyses into regular dashboards.'],
+      challenges: ['Analysts spend most of their time preparing data.', 'Analytical work stays on individual laptops.', 'Management wants to compare options before deciding.'],
+      value: 'Analysts spend more time on analysis and less on preparation, and their work becomes reusable.',
+      useCases: ['Comparing pricing or cost scenarios.', 'Analyzing drivers of operational performance.', 'Preparing analysis for budget discussions.'],
+      integration: 'Uses data from DataHub and can publish results to Insight.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Analytical views and models'], ['Delivery', 'Configured analytical environment']],
+      cta: 'Discuss Analysis Studio'
+    },
+    {
+      id: 'forecastiq', cat: 'analytics', type: DP, name: 'ForecastIQ', img: 'assets/img/hero-ecosystem.jpg', icon: I.trend,
+      tagline: 'Forecasts with their assumptions written down.',
+      short: 'An analytical application for developing forecasts and identifying potential trends based on historical and operational data.',
+      full: 'Planning depends on a reasonable view of what is likely to happen next. ForecastIQ uses historical and operational data to prepare forecasts, records the assumptions behind them and compares forecasts with actual results as they arrive, so the method can be reviewed and improved.',
+      capabilities: ['Forecasts based on historical and operational data.', 'Documented assumptions for each forecast.', 'Comparison of forecast and actual results.', 'Identification of potential trends and seasonal patterns.', 'Outputs for planning and budgeting discussions.'],
+      challenges: ['Forecasts are prepared differently each year.', 'Assumptions behind a forecast are not recorded.', 'Planning relies on last year plus a fixed percentage.'],
+      value: 'Planning starts from a consistent, explainable forecast that improves as more data becomes available.',
+      useCases: ['Demand or volume forecasting.', 'Budget preparation support.', 'Monitoring trends in operational indicators.'],
+      integration: 'Uses data from DataHub and presents results through Insight or ExecutiveView.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Forecasts and assumptions'], ['Delivery', 'Configured to agreed measures']],
+      cta: 'Discuss ForecastIQ'
+    },
+    {
+      id: 'spatialview', cat: 'analytics', type: DP, name: 'SpatialView', img: 'assets/img/cap-geospatial.jpg', icon: I.map,
+      tagline: 'See business information where it happens.',
+      short: 'A spatial analytics and visualization application for exploring location-based information and geographic business data.',
+      full: 'Many business questions have a location component: where customers are, where assets sit, where performance differs. SpatialView places business data on an interactive map, combines it with relevant geographic layers and lets users compare areas and patterns visually.',
+      capabilities: ['Interactive maps of agreed business data.', 'Geographic layers such as regions, sites or boundaries.', 'Comparison of indicators between areas.', 'Location-based filtering and search.', 'Map views shared with dashboards and reports.'],
+      challenges: ['Location data sits in spreadsheets as addresses or coordinates.', 'Regional differences are hard to see in tables.', 'Field teams and management look at different maps.'],
+      value: 'Location-based patterns become visible, supporting decisions about coverage, resources and priorities.',
+      useCases: ['Mapping branches, outlets or customers.', 'Viewing asset locations and status.', 'Comparing performance between regions.'],
+      integration: 'Works with FieldForm and AssetRegister data, and with Insight dashboards.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Interactive spatial views'], ['Delivery', 'Configured to agreed data and layers']],
+      cta: 'Discuss SpatialView'
+    },
+    {
+      id: 'analytics-advisory', cat: 'analytics', type: PS, name: 'Analytics Advisory', img: 'assets/img/hero-industries.jpg', icon: I.bulb,
+      tagline: 'Start with the business question, then build the analysis.',
+      short: 'Analytical consulting to define business questions, establish analytical requirements and develop meaningful information models.',
+      full: 'Analytics delivers value when it answers questions that matter to the business. We help define those questions, identify the data needed to answer them and design information models that can support reporting and analysis over time.',
+      capabilities: ['Definition of priority business questions.', 'Assessment of available data and gaps.', 'Analytical requirements and approach.', 'Information model design.', 'Recommendations for tools and next steps.'],
+      challenges: ['There is plenty of data but no clear analytical focus.', 'Dashboards exist but few people use them.', 'It is unclear whether the data can answer management questions.'],
+      value: 'Analytics work is focused on the questions that matter, with a clear path from data to answers.',
+      useCases: ['Defining analytics priorities for a business unit.', 'Designing an information model for dashboards.', 'Reviewing an existing analytics setup.'],
+      integration: 'Shapes the scope of Insight, Analysis Studio and ForecastIQ.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Analytics requirements and models'], ['Engagement', 'Advisory assignment']],
+      cta: 'Discuss Analytics'
+    },
+
+    /* ---------- 05 Application Development ---------- */
+    {
+      id: 'workflow', cat: 'development', type: DP, name: 'WorkFlow', img: 'assets/img/service-software.jpg', icon: I.flow,
+      tagline: 'Requests and approvals that move without chasing.',
+      short: 'A configurable application for managing business requests, approvals, assignments and administrative workflows.',
+      full: 'Requests sent by email or chat are easy to lose and hard to track. WorkFlow gives each request a form, a defined approval route and a visible status. Requesters can see where their request stands, approvers see what is waiting for them, and management can see where requests slow down.',
+      capabilities: ['Configurable request forms.', 'Approval routes based on agreed rules.', 'Task assignment and notifications.', 'Status tracking for requesters and approvers.', 'History and summaries for review.'],
+      challenges: ['Approvals happen through email chains.', 'Requests are lost or duplicated.', 'Nobody can tell how long approvals actually take.'],
+      value: 'Requests move faster, approvals are documented and administrative work becomes easier to manage.',
+      useCases: ['Purchase and expense approvals.', 'Leave and HR administration requests.', 'Internal service requests between departments.'],
+      integration: 'Often combined with DocuFlow and AutoProcess, and can report to ProgressTrack.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Request and approval workspace'], ['Delivery', 'Configured to agreed workflows']],
+      cta: 'Discuss WorkFlow'
+    },
+    {
+      id: 'portalone', cat: 'development', type: DP, name: 'PortalOne', img: 'assets/img/cap-digital.jpg', icon: I.portal,
+      tagline: 'One entry point to records, documents and applications.',
+      short: 'A digital portal for centralized access to organizational records, documents, applications and operational information.',
+      full: 'Staff often need to visit several systems and shared folders to find what they need. PortalOne provides a single, role-based entry point to records, documents, links to applications and operational information, so people find what they need without asking around.',
+      capabilities: ['Role-based home pages for different users.', 'Access to records, documents and application links.', 'Announcements and operational information.', 'Search across published content.', 'Access management by role or unit.'],
+      challenges: ['Information is spread across many folders and systems.', 'New staff struggle to find basic documents.', 'Announcements are missed in chat groups.'],
+      value: 'People find information faster, and the organization has one consistent place to publish it.',
+      useCases: ['An internal information portal.', 'A portal for branch or regional offices.', 'A document and policy access point.'],
+      integration: 'Can link to WorkFlow, DocuFlow and ExecutiveView.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Role-based information portal'], ['Delivery', 'Configured to agreed roles and content']],
+      cta: 'Discuss PortalOne'
+    },
+    {
+      id: 'docuflow', cat: 'development', type: DP, name: 'DocuFlow', img: 'assets/img/hero-contact.jpg', icon: I.doc,
+      tagline: 'Documents organized, reviewed and approved in one place.',
+      short: 'A document management application for organizing records, managing document reviews and tracking approval processes.',
+      full: 'Important documents are often stored in personal folders, with versions sent back and forth by email. DocuFlow keeps documents in an organized register, manages review and approval steps, and records who changed or approved what.',
+      capabilities: ['Organized document register with metadata.', 'Version control for documents under review.', 'Review and approval steps.', 'Access control by role.', 'History of changes and approvals.'],
+      challenges: ['It is unclear which version of a document is final.', 'Reviews and approvals are tracked by email.', 'Documents are hard to find when needed for audits.'],
+      value: 'Documents are easier to find, versions are controlled and approvals are recorded.',
+      useCases: ['Policy and procedure management.', 'Contract review and approval.', 'Technical or project document registers.'],
+      integration: 'Works with WorkFlow for approvals and with PortalOne for publishing.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Document register and review workflow'], ['Delivery', 'Configured to agreed document types']],
+      cta: 'Discuss DocuFlow'
+    },
+    {
+      id: 'fieldform', cat: 'development', type: DP, name: 'FieldForm', img: 'assets/img/cat-connected.jpg', icon: I.form,
+      tagline: 'Collect information where the work happens.',
+      short: 'A configurable digital form application for collecting field information, inspections, surveys and operational records.',
+      full: 'Information collected on paper must be typed in later, and often arrives incomplete. FieldForm provides digital forms on mobile devices with required fields, photos and location where needed. Submissions arrive in a structured format ready for review and reporting.',
+      capabilities: ['Configurable forms for inspections, surveys and records.', 'Required fields and basic validation.', 'Photos, signatures and location where agreed.', 'Offline entry with later submission.', 'Review of submitted records by supervisors.'],
+      challenges: ['Field reports are written on paper and retyped.', 'Submissions arrive late or incomplete.', 'Photos and notes are scattered across personal phones.'],
+      value: 'Field information arrives faster and in a consistent format, ready for review and analysis.',
+      useCases: ['Routine inspection checklists.', 'Site surveys and assessments.', 'Operational logs and daily records.'],
+      integration: 'Submitted data can feed DataHub, Insight and SpatialView.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Digital forms and submitted records'], ['Delivery', 'Configured to agreed forms']],
+      cta: 'Discuss FieldForm'
+    },
+    {
+      id: 'assetregister', cat: 'development', type: DP, name: 'AssetRegister', img: 'assets/img/cat-infra.jpg', icon: I.asset,
+      tagline: 'Asset records, documents and status in one application.',
+      short: 'An application for managing asset information, supporting documents, administrative records and asset status.',
+      full: 'Asset information is often split between spreadsheets, paper files and individual knowledge. AssetRegister keeps each asset record together with its supporting documents, administrative details and current status, so the organization can see what it owns, where it is and what condition it is in.',
+      capabilities: ['Central asset records with agreed attributes.', 'Supporting documents attached to each asset.', 'Status and condition tracking.', 'History of changes and administrative actions.', 'Search, filters and summary reports.'],
+      challenges: ['The asset list is out of date.', 'Supporting documents are hard to locate.', 'Management cannot see asset status at a glance.'],
+      value: 'A reliable, searchable record of assets that supports planning, administration and audits.',
+      useCases: ['Facility and equipment registers.', 'Vehicle and fleet records.', 'IT and office asset administration.'],
+      integration: 'Can be viewed on a map through SpatialView and summarized in ExecutiveView.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Asset information register'], ['Delivery', 'Configured to agreed asset types']],
+      cta: 'Discuss AssetRegister'
+    },
+    {
+      id: 'custom-development', cat: 'development', type: PS, name: 'Custom Development', img: 'assets/img/hero-products.jpg', icon: I.code,
+      tagline: 'Applications designed around a specific requirement.',
+      short: 'Design and development of web applications, mobile applications and information systems based on specific client requirements.',
+      full: 'When a configurable product does not fit, we design and build the application the requirement calls for. Work follows agreed requirements, milestones and acceptance criteria, with users involved in reviews throughout. Documentation and handover are part of the scope from the start.',
+      capabilities: ['Web applications and internal systems.', 'Mobile applications for Android and iOS.', 'Integration with existing business applications.', 'User acceptance testing with the client team.', 'Documentation, training and agreed support.'],
+      challenges: ['Available software does not fit a specific process.', 'An important process still runs on spreadsheets.', 'An older system needs to be rebuilt.'],
+      value: 'An application that fits the requirement, delivered against agreed milestones and handed over with proper documentation.',
+      useCases: ['A purpose-built information system for a department.', 'A mobile application for field staff.', 'Rebuilding a legacy application as a web application.'],
+      integration: 'Can use DataHub as a data source and connect to other systems through AppConnect.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Agreed application deliverables'], ['Engagement', 'Development project']],
+      cta: 'Discuss a Development Project'
+    },
+
+    /* ---------- 06 Digital Advisory & Improvement ---------- */
+    {
+      id: 'appcare', cat: 'improvement', type: PS, name: 'AppCare', img: 'assets/img/service-maintenance.jpg', icon: I.wrench,
+      tagline: 'Keep applications working and improving after launch.',
+      short: 'Application maintenance, functional improvements, issue resolution and ongoing development support under an agreed service scope.',
+      full: 'Applications need attention after they go live: issues to resolve, small improvements to make and updates to keep them current. AppCare provides this support under an agreed scope, with a clear log of issues and release notes for every change.',
+      capabilities: ['Issue intake and resolution.', 'Small functional improvements.', 'Regular updates and maintenance tasks.', 'Release notes for each change.', 'Periodic review of the support log.'],
+      challenges: ['The original developer is no longer available.', 'Small issues accumulate without being fixed.', 'Changes are made without records.'],
+      value: 'Applications remain reliable and useful, with a documented history of every change.',
+      useCases: ['Support for an application we developed.', 'Taking over maintenance of an existing system.', 'Ongoing enhancements based on user feedback.'],
+      integration: 'Supports applications built through Custom Development and the products in this catalog.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Issue log and release notes'], ['Engagement', 'Application support agreement']],
+      cta: 'Discuss Application Support'
+    },
+    {
+      id: 'modernize', cat: 'improvement', type: PS, name: 'Modernize', img: 'assets/img/hero-solutions.jpg', icon: I.refresh,
+      tagline: 'Improve what you have without stopping daily work.',
+      short: 'Assessment and modernization of existing applications, reporting systems and digital business processes.',
+      full: 'Older systems often still hold valuable data and processes. Modernize assesses what should be kept, improved or replaced, then carries out the agreed changes in stages so the organization can continue working while the system improves.',
+      capabilities: ['Assessment of the current application and its use.', 'A staged modernization plan.', 'Interface, function or reporting improvements.', 'Data migration where required.', 'Testing and user acceptance for each stage.'],
+      challenges: ['A key system is slow and difficult to change.', 'Reports from an older system no longer meet needs.', 'Replacing everything at once is too risky.'],
+      value: 'Systems become easier to use and maintain, with changes introduced in manageable stages.',
+      useCases: ['Upgrading an in-house application.', 'Moving spreadsheet reporting into a reporting system.', 'Modernizing a manual administrative process.'],
+      integration: 'Often starts with a System Assessment and continues with AppCare.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Modernization plan and agreed changes'], ['Engagement', 'Development project']],
+      cta: 'Discuss Modernization'
+    },
+    {
+      id: 'appconnect', cat: 'improvement', type: PS, name: 'AppConnect', img: 'assets/img/service-integration.jpg', icon: I.link,
+      tagline: 'Let systems exchange information instead of people retyping it.',
+      short: 'Development of application interfaces and data connections to improve information exchange between business systems.',
+      full: 'When systems cannot exchange information, staff fill the gap by exporting, copying and retyping data. AppConnect develops interfaces and data connections between agreed systems, documents how they work and tests them so information moves reliably.',
+      capabilities: ['Review of systems and available interfaces.', 'Development of application interfaces and data connections.', 'Scheduled or event-based data exchange.', 'Error handling and monitoring of connections.', 'Technical documentation of each interface.'],
+      challenges: ['The same data is entered into two or more systems.', 'Reports wait for manual exports.', 'Systems from different vendors do not communicate.'],
+      value: 'Less manual data handling, fewer errors and information that stays consistent across systems.',
+      useCases: ['Connecting operational systems with accounting.', 'Feeding application data into reporting.', 'Synchronizing reference data between systems.'],
+      integration: 'Supports DataHub, MasterSync and applications built through Custom Development.',
+      specs: [['Type', 'Professional service'], ['Typical output', 'Application interfaces and documentation'], ['Engagement', 'Development project']],
+      cta: 'Discuss Integration'
+    },
+    {
+      id: 'autoprocess', cat: 'improvement', type: DP, name: 'AutoProcess', img: 'assets/img/cap-resilience.jpg', icon: I.bolt,
+      tagline: 'Hand repetitive administrative steps to the system.',
+      short: 'A configurable application for automating repetitive administrative tasks, document processing and information workflows.',
+      full: 'Many administrative tasks follow the same steps every time: collecting files, checking fields, moving information between systems and sending notifications. AutoProcess automates these agreed steps, with people reviewing exceptions, so staff can focus on work that requires judgment.',
+      capabilities: ['Automation of agreed repetitive steps.', 'Document intake and field checking.', 'Movement of information between systems.', 'Notifications and reminders.', 'Exception handling with human review.'],
+      challenges: ['Staff spend hours on repetitive data handling.', 'Routine steps are forgotten or delayed.', 'Documents are checked manually line by line.'],
+      value: 'Routine administrative work takes less time, and staff attention goes to exceptions and decisions.',
+      useCases: ['Processing incoming documents and forms.', 'Automating periodic data transfers.', 'Sending reminders for pending tasks.'],
+      integration: 'Works with WorkFlow, DocuFlow and AppConnect.',
+      specs: [['Type', 'Digital product'], ['Typical output', 'Configured automation workflows'], ['Delivery', 'Configured to agreed processes']],
+      cta: 'Discuss AutoProcess'
+    }
+  ];
+
+  window.VALORTEK_PRODUCTS.forEach(function (p) { if (!p.sub) p.sub = p.type; });
+})();

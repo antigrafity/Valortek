@@ -20,7 +20,7 @@
           <a href="index.html"    class="nav__link" data-nav="home">Home</a>
           <a href="about.html"     class="nav__link" data-nav="about">About</a>
           <div class="nav__dropdown" id="navProductsDropdown">
-            <a href="solutions.html" class="nav__link nav__link--caret" data-nav="solutions">Products &amp; Services</a>
+            <a href="solutions.html" class="nav__link nav__link--caret" data-nav="solutions">Solutions</a>
             <div class="megamenu" id="megaMenu">
               <ul class="megamenu__cats" id="megaCats"></ul>
               <div class="megamenu__products" id="megaProducts"></div>
@@ -42,7 +42,7 @@
       <div class="container footer__inner">
         <div class="footer__brand">
           <img src="assets/logo.png" alt="Valortek" class="footer__logo" />
-          <p>PT. Valortek Ratanika Utama supplies and builds business technology: software, devices, data platforms, and the services that make them work.</p>
+          <p>PT. Valortek Ratanika Utama is a technology consulting and development company focused on information systems and the effective use of business data.</p>
         </div>
         <div class="footer__col">
           <h4>Company</h4>
@@ -54,9 +54,9 @@
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer__col">
-          <h4>Products &amp; Services</h4>
+          <h4>Solutions</h4>
           ${(window.VALORTEK_CATEGORIES || []).map((c) => `<a href="solutions.html#cat-${c.id}">${c.name}</a>`).join('')}
-          <a href="solutions.html">All Products &amp; Services</a>
+          <a href="solutions.html">All Solutions</a>
         </div>
       </div>
       <div class="footer__bottom container">
@@ -147,13 +147,13 @@
     megaProducts.innerHTML = CATS.map((c) => {
       const items = PRODUCTS.filter((p) => p.cat === c.id);
       if (!items.length) return '';
-      return `<a href="solutions.html#cat-${c.id}" class="megamenu__group">${c.name}</a>` + items.map(
+      return `<div class="megamenu__col"><a href="solutions.html#cat-${c.id}" class="megamenu__group">${c.name}</a>` + items.map(
         (p) =>
           `<a href="solution.html?id=${p.id}" class="megamenu__product">
              <span class="megamenu__product-name">${p.name}</span>
              <span class="megamenu__product-ico" aria-hidden="true">${p.icon || fallbackIcon}</span>
            </a>`
-      ).join('');
+      ).join('') + '</div>';
     }).join('');
 
     let closeTimer;

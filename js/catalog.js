@@ -26,7 +26,7 @@
 
     // filter dropdown: product categories
     if (categorySelect) {
-      categorySelect.appendChild(el('<option value="all">All categories</option>'));
+      categorySelect.appendChild(el('<option value="all">All capabilities</option>'));
       CATS.forEach(function (c) {
         categorySelect.appendChild(el('<option value="' + c.id + '">' + esc(c.name) + '</option>'));
       });
@@ -106,9 +106,9 @@
       detail.innerHTML =
         '<section class="page-hero"><div class="page-hero__grid"></div><div class="page-hero__glow"></div>' +
         '<div class="page-hero__inner"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span>' +
-        '<a href="solutions.html">Products &amp; Services</a><span>/</span>Not found</nav>' +
+        '<a href="solutions.html">Solutions</a><span>/</span>Not found</nav>' +
         '<h1>Solution not found</h1><p>The solution you are looking for is unavailable.</p>' +
-        '<a href="solutions.html" class="btn btn--primary" style="margin-top:1.4rem">Back to Catalog <i class="ico-arrow"></i></a>' +
+        '<a href="solutions.html" class="btn btn--primary" style="margin-top:1.4rem">Back to Solutions <i class="ico-arrow"></i></a>' +
         '</div></section>';
       document.title = 'Solution not found | Valortek';
       return;
@@ -123,7 +123,7 @@
       '<div class="page-hero__grid" aria-hidden="true"></div>' +
       '<div class="page-hero__glow" aria-hidden="true"></div><div class="page-hero__inner">' +
       '<nav class="breadcrumb"><a href="index.html">Home</a><span>/</span>' +
-      '<a href="solutions.html">Products &amp; Services</a><span>/</span>' + esc(p.name) + '</nav>' +
+      '<a href="solutions.html">Solutions</a><span>/</span>' + esc(p.name) + '</nav>' +
       '<span class="page-hero__eyebrow">' + esc((p.type || 'Solution') + ' · ' + (catName[p.cat] || '')) + '</span>' +
       '<h1>' + esc(p.name) + '</h1>' +
       (p.tagline ? '<p>' + esc(p.tagline) + '</p>' : '') + '</div></section>'
@@ -148,7 +148,7 @@
           '<p class="detail__full">' + esc(p.full) + '</p>' +
           '<div class="detail__actions">' +
             '<a href="contact.html" class="btn btn--primary">' + esc(p.cta || 'Request Information') + ' <i class="ico-arrow"></i></a>' +
-            '<a href="solutions.html" class="btn btn--ghost btn--dark">Back to Catalog</a>' +
+            '<a href="solutions.html" class="btn btn--ghost btn--dark">Back to Solutions</a>' +
           '</div>' +
         '</div>' +
         media +
