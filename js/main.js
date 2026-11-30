@@ -27,7 +27,6 @@
             </div>
           </div>
           <a href="industries.html" class="nav__link" data-nav="industries">Industries</a>
-          <a href="technology-ecosystem.html" class="nav__link" data-nav="ecosystem">Technology</a>
           <a href="contact.html"   class="nav__cta">Contact Us</a>
         </nav>
         <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
@@ -50,7 +49,6 @@
           <a href="about.html#vision-mission">Vision &amp; Mission</a>
           <a href="index.html#approach">How We Work</a>
           <a href="industries.html">Industries</a>
-          <a href="technology-ecosystem.html">Technology</a>
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer__col">
