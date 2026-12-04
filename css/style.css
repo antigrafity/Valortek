@@ -1091,3 +1091,28 @@ body:not([data-page="home"]) .nav{ background:rgba(12,11,10,.94); border-bottom-
 .capitem__desc{ font-size:.95rem; margin:.8rem 0 .7rem; flex:1; }
 @media (max-width:1000px){ .caplist{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:640px){ .caplist{ grid-template-columns:1fr; } }
+
+/* Seven solution areas: listing groups, offering cards, hero index */
+.catgroup__head h3 a{ color:inherit; }
+.catgroup__head h3 a:hover{ color:var(--copper-soft); }
+.catgroup__num{ color:var(--copper); font-size:.5em; font-weight:600; vertical-align:middle; margin-right:.4rem; }
+.catgroup__intro{ color:var(--muted); max-width:75ch; margin:-.8rem 0 1.8rem; line-height:1.7; }
+.catgroup > .capitem__more{ margin-top:1.6rem; }
+.offerlist{ grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+.offer{ display:block; color:inherit; }
+.offer p{ margin-bottom:0; }
+.offer:target{ border-color:var(--copper); }
+.hero__index{ grid-template-columns:repeat(7,1fr); }
+.hero__index li{ font-size:.92rem; }
+@media (max-width:1100px){
+  .hero__index{ grid-template-columns:repeat(4,1fr); }
+  .hero__index li:nth-child(n){ padding-left:1.4rem; border-left:1px solid var(--hair); }
+  .hero__index li:nth-child(4n+1){ padding-left:0; border-left:0; }
+}
+@media (max-width:760px){
+  .hero__index{ grid-template-columns:1fr 1fr; }
+  .hero__index li:nth-child(n){ padding-left:1.4rem; border-left:1px solid var(--hair); }
+  .hero__index li:nth-child(odd){ padding-left:0; border-left:0; }
+}
+@media (min-width:1001px){ .catcard:nth-child(4){ border-right:0; } .catcard:nth-child(-n+4){ border-bottom:1px solid var(--hair); } }
+.offer[id]{ scroll-margin-top:120px; }

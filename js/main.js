@@ -41,7 +41,7 @@
       <div class="container footer__inner">
         <div class="footer__brand">
           <img src="assets/logo.png" alt="Valortek" class="footer__logo" />
-          <p>PT. Valortek Ratanika Utama is a technology consulting and development company focused on information systems and the effective use of business data.</p>
+          <p>PT. Valortek Ratanika Utama provides software, IT, engineering and business solutions for everyday business needs.</p>
         </div>
         <div class="footer__col">
           <h4>Company</h4>
@@ -53,7 +53,7 @@
         </div>
         <div class="footer__col">
           <h4>Solutions</h4>
-          ${(window.VALORTEK_CATEGORIES || []).map((c) => `<a href="solutions.html#cat-${c.id}">${c.name}</a>`).join('')}
+          ${(window.VALORTEK_CATEGORIES || []).map((c) => `<a href="solution.html?id=${c.id}">${c.name}</a>`).join('')}
           <a href="solutions.html">All Solutions</a>
         </div>
       </div>
@@ -105,12 +105,12 @@
   if (homeCats) {
     homeCats.innerHTML = (window.VALORTEK_CATEGORIES || []).map((c, i) => {
       const items = (window.VALORTEK_PRODUCTS || []).filter((p) => p.cat === c.id);
-      return `<a class="catcard" href="solutions.html#cat-${c.id}" data-reveal>
+      return `<a class="catcard" href="solution.html?id=${c.id}" data-reveal>
           <span class="catcard__num">${String(i + 1).padStart(2, '0')}</span>
           <h3>${c.name}</h3>
           <p>${c.tagline || ''}</p>
-          <ul>${items.map((p) => `<li><span>${p.type || ''}</span>${p.name}</li>`).join('')}</ul>
-          <span class="catcard__more">${items.length} items <i class="ico-arrow"></i></span>
+          <ul>${items.map((p) => `<li>${p.name}</li>`).join('')}</ul>
+          <span class="catcard__more">${items.length} offerings <i class="ico-arrow"></i></span>
         </a>`;
     }).join('');
   }
@@ -145,9 +145,9 @@
     megaProducts.innerHTML = CATS.map((c) => {
       const items = PRODUCTS.filter((p) => p.cat === c.id);
       if (!items.length) return '';
-      return `<div class="megamenu__col"><a href="solutions.html#cat-${c.id}" class="megamenu__group">${c.name}</a>` + items.map(
+      return `<div class="megamenu__col"><a href="solution.html?id=${c.id}" class="megamenu__group">${c.name}</a>` + items.map(
         (p) =>
-          `<a href="solution.html?id=${p.id}" class="megamenu__product">
+          `<a href="solution.html?id=${c.id}#offer-${p.id}" class="megamenu__product">
              <span class="megamenu__product-name">${p.name}</span>
              <span class="megamenu__product-ico" aria-hidden="true">${p.icon || fallbackIcon}</span>
            </a>`
